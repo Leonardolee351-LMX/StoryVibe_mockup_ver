@@ -1,0 +1,17 @@
+{
+  "providers": {
+    "kimi": {
+      "base_url": "https://api.moonshot.cn/v1",
+      "model": "moonshot-v1-8k"
+    },
+    "minimax": {
+      "base_url": "https://api.minimax.chat",
+      "model": "abab6.5-chat"
+    }
+  },
+  "runtime": {
+    "default_provider": "kimi",
+    "temperature": 0.7
+  }
+}
+

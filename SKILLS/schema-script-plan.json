@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ScriptPlan",
+  "type": "object",
+  "required": ["title", "summary", "narrative_arc", "segments"],
+  "properties": {
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "narrative_arc": { "type": "string" },
+    "emotional_goal": { "type": "string" },
+    "visual_direction": { "type": "string" },
+    "rhythm": { "type": "string" },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time_range", "visual", "purpose", "camera", "asset", "copy"],
+        "properties": {
+          "time_range": { "type": "string" },
+          "visual": { "type": "string" },
+          "purpose": { "type": "string" },
+          "camera": { "type": "string" },
+          "asset": { "type": "string" },
+          "copy": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,17 @@
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Local databases
+**/storyvibe.db
+**/*.sqlite
+**/*.sqlite3
+
+# Secrets
+**/.env
+KIMI_API.txt
+ALIYUN_API.txt
+
+# Frontend
+app/node_modules/
+app/dist/

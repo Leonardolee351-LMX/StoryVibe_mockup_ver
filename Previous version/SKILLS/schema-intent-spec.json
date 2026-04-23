@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IntentSpec",
+  "type": "object",
+  "required": ["content_type", "goal", "narrative_mode", "style_mood", "output_spec"],
+  "properties": {
+    "content_type": { "type": "string" },
+    "goal": { "type": "string" },
+    "narrative_mode": { "type": "string" },
+    "style_mood": { "type": "string" },
+    "assets_role": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "output_spec": {
+      "type": "object",
+      "properties": {
+        "duration": { "type": "string" },
+        "aspect_ratio": { "type": "string" },
+        "platform": { "type": "string" }
+      }
+    },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "confidence": { "type": "number" }
+  }
+}
+

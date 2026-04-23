@@ -15,27 +15,27 @@
           await import("/src/main.tsx");
           return;
         } catch (_devError) {
-          // Static mode (Live Server): load latest built bundle from dist manifest
+          // Static mode: load production bundle from app/dist/index.html
           try {
-            const resp = await fetch("./dist/.vite/manifest.json", { cache: "no-store" });
-            if (!resp.ok) throw new Error("manifest not found");
-            const manifest = await resp.json();
-            const entry = manifest["index.html"] || Object.values(manifest).find((v) => v && v.isEntry);
-            if (!entry || !entry.file) throw new Error("entry not found");
+            const distResp = await fetch("./dist/index.html", { cache: "no-store" });
+            if (!distResp.ok) throw new Error("dist index not found");
+            const distHtml = await distResp.text();
 
-            if (Array.isArray(entry.css)) {
-              entry.css.forEach((cssFile) => {
-                const link = document.createElement("link");
-                link.rel = "stylesheet";
-                link.href = `./dist/${cssFile}`;
-                document.head.appendChild(link);
-              });
-            }
+            const cssMatches = Array.from(distHtml.matchAll(/href="\.\/assets\/([^"]+\.css)"/g));
+            cssMatches.forEach((m) => {
+              const link = document.createElement("link");
+              link.rel = "stylesheet";
+              link.href = `./dist/assets/${m[1]}`;
+              document.head.appendChild(link);
+            });
+
+            const jsMatch = distHtml.match(/src="\.\/assets\/([^"]+\.js)"/);
+            if (!jsMatch) throw new Error("dist js entry not found");
 
             await new Promise((resolve, reject) => {
               const script = document.createElement("script");
               script.type = "module";
-              script.src = `./dist/${entry.file}`;
+              script.src = `./dist/assets/${jsMatch[1]}`;
               script.onload = () => resolve();
               script.onerror = () => reject(new Error("failed to load dist entry"));
               document.body.appendChild(script);
